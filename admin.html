@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4A2C17">
+  <meta name="robots" content="noindex">
+  <title>Admin – ECONOCODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+
+  <!-- ===== Login admin ===== -->
+  <div class="login-wrap" id="loginView">
+    <form class="login-card" id="loginForm">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E8731A"/><path d="M15 31c0-9 6-15 18-16 0 11-6 17-15 17-1 0-2 0-3-1z" fill="#FFF6E5"/><path d="M14 35c4-6 8-10 14-14" stroke="#4A2C17" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+        <div class="brand-name">ECONO<span>CODE</span></div>
+      </div>
+      <h1>Masuk Admin</h1>
+      <p>Kelola menu, pesanan, dan profil penjual.</p>
+      <div class="field">
+        <label for="pin">PIN Admin</label>
+        <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required>
+        <small>PIN awal: <b>1234</b>. Segera ganti di tab Pengaturan.</small>
+      </div>
+      <div class="err" id="loginErr"></div>
+      <button class="btn btn-block" type="submit">Masuk</button>
+      <a class="btn btn-ghost btn-block" href="index.html" style="margin-top:8px">← Kembali ke website</a>
+    </form>
+  </div>
+
+  <!-- ===== Dasbor admin ===== -->
+  <div id="appView" hidden>
+    <header class="admin-top">
+      <div class="container">
+        <div class="brand">
+          <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E8731A"/><path d="M15 31c0-9 6-15 18-16 0 11-6 17-15 17-1 0-2 0-3-1z" fill="#FFF6E5"/><path d="M14 35c4-6 8-10 14-14" stroke="#4A2C17" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+          <div class="brand-name">ECONOCODE<small>Panel Admin</small></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="index.html">Lihat Website</a>
+          <button class="btn btn-ghost" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="menu">🍽️ Menu</button>
+        <button class="tab" data-tab="pesanan">🧾 Pesanan</button>
+        <button class="tab" data-tab="profil">👩‍🍳 Profil Penjual</button>
+        <button class="tab" data-tab="pengaturan">⚙️ Pengaturan</button>
+      </div>
+
+      <!-- Tab: Menu -->
+      <section data-panel="menu" style="padding-top:8px">
+        <div class="stats">
+          <div class="stat"><b id="stTotal">0</b><small>Total menu</small></div>
+          <div class="stat"><b id="stReady">0</b><small>Tersedia</small></div>
+          <div class="stat"><b id="stOrders">0</b><small>Pesanan baru</small></div>
+        </div>
+        <button class="btn btn-block" id="addBtn" style="margin-bottom:14px">＋ Tambah Menu</button>
+        <div class="toolbar">
+          <input class="input" type="search" id="adminSearch" placeholder="Cari menu..." aria-label="Cari menu">
+          <select class="input" id="adminCat" style="flex:none;min-width:130px;border-radius:999px" aria-label="Filter kategori">
+            <option value="semua">Semua kategori</option>
+          </select>
+        </div>
+        <div id="adminList"></div>
+      </section>
+
+      <!-- Tab: Pesanan -->
+      <section data-panel="pesanan" hidden style="padding-top:8px">
+        <div class="note">Pesanan yang tampil di sini adalah pesanan yang dibuat di perangkat/browser ini. Untuk menerima pesanan dari HP pembeli, isi nomor WhatsApp di Profil Penjual — pembeli bisa mengirim pesanan langsung ke WhatsApp Anda.</div>
+        <div id="orderList"></div>
+      </section>
+
+      <!-- Tab: Profil penjual -->
+      <section data-panel="profil" hidden style="padding-top:8px">
+        <form class="panel" id="sellerForm">
+          <h2>Profil Penjual</h2>
+          <div class="photo-field">
+            <div class="photo-preview" id="sellerPreview" style="border-radius:50%"></div>
+            <div class="photo-actions">
+              <label class="btn btn-outline btn-sm" for="sellerFile">📷 Pilih Foto</label>
+              <input class="sr-only" type="file" id="sellerFile" accept="image/*">
+              <button type="button" class="btn btn-ghost btn-sm" id="sellerRemovePhoto">Hapus foto</button>
+            </div>
+          </div>
+          <div class="field"><label for="sName">Nama penjual / usaha</label><input type="text" id="sName" maxlength="60" required></div>
+          <div class="field"><label for="sType">Jenis makanan yang dijual</label><input type="text" id="sType" maxlength="100"></div>
+          <div class="field"><label for="sInfo">Informasi usaha</label><textarea id="sInfo" maxlength="400"></textarea></div>
+          <div class="field"><label for="sHours">Jam operasional</label><input type="text" id="sHours" maxlength="80"></div>
+          <div class="field"><label for="sLoc">Lokasi</label><input type="text" id="sLoc" maxlength="80"></div>
+          <div class="field"><label for="sWa">Nomor WhatsApp</label><input type="tel" id="sWa" inputmode="tel" placeholder="08xxxxxxxxxx"><small>Dipakai untuk tombol "Kirim pesanan via WhatsApp".</small></div>
+          <button class="btn btn-block" type="submit">Simpan Profil</button>
+        </form>
+      </section>
+
+      <!-- Tab: Pengaturan -->
+      <section data-panel="pengaturan" hidden style="padding-top:8px">
+        <div class="panel">
+          <div class="setting-block">
+            <h3>Ganti PIN admin</h3>
+            <p>PIN hanya melindungi halaman admin di tampilan website; bukan pengaman tingkat server.</p>
+            <form id="pinForm">
+              <div class="field"><input type="password" id="newPin" inputmode="numeric" placeholder="PIN baru (min. 4 angka)" minlength="4"></div>
+              <button class="btn btn-sm" type="submit">Simpan PIN</button>
+            </form>
+          </div>
+          <div class="setting-block">
+            <h3>Cadangkan &amp; pulihkan data</h3>
+            <p>Data tersimpan di browser perangkat ini. Unduh cadangan untuk memindahkan menu ke HP/komputer lain atau berjaga-jaga bila data browser terhapus.</p>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="exportBtn">⬇ Unduh Cadangan</button>
+              <label class="btn btn-outline btn-sm" for="importFile" style="cursor:pointer">⬆ Pulihkan Cadangan</label>
+              <input class="sr-only" type="file" id="importFile" accept=".json,application/json">
+            </div>
+          </div>
+          <div class="setting-block">
+            <h3>Data contoh</h3>
+            <p>Hapus semua menu contoh sekaligus. Menu yang Anda tambahkan sendiri tidak ikut terhapus.</p>
+            <button class="btn btn-outline btn-sm" id="clearDemoBtn">Hapus Menu Contoh</button>
+          </div>
+          <div class="setting-block" style="margin-bottom:0">
+            <h3>Reset semua data</h3>
+            <p>Menghapus seluruh menu, pesanan, dan profil penjual di perangkat ini.</p>
+            <button class="btn btn-danger btn-sm" id="resetBtn">Reset Semua Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="fab" id="fabAdd" aria-label="Tambah Menu"><span style="font-size:20px;line-height:1">＋</span> Tambah Menu</button>
+  </div>
+
+  <!-- ===== Modal tambah/edit produk ===== -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pmTitle">Tambah Menu</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Tutup">✕</button>
+      </div>
+      <form id="productForm">
+        <div class="photo-field">
+          <div class="photo-preview" id="pmPreview"></div>
+          <div class="photo-actions">
+            <label class="btn btn-outline btn-sm" for="pmFile">📷 Pilih Foto</label>
+            <input class="sr-only" type="file" id="pmFile" accept="image/*">
+            <button type="button" class="btn btn-ghost btn-sm" id="pmRemovePhoto">Hapus foto</button>
+            <small>Dari galeri atau kamera HP. Foto otomatis dikecilkan.</small>
+          </div>
+        </div>
+        <div class="field"><label for="pmName">Nama makanan / minuman *</label><input type="text" id="pmName" maxlength="60" placeholder="Contoh: Nasi Uduk" required></div>
+        <div class="field"><label for="pmPrice">Harga (Rp) *</label><input type="text" id="pmPrice" inputmode="numeric" placeholder="Contoh: 8000" required><small id="pmPriceHint"></small></div>
+        <div class="field"><label for="pmCat">Kategori *</label><select id="pmCat"></select></div>
+        <div class="field"><label for="pmDesc">Deskripsi</label><textarea id="pmDesc" maxlength="200" placeholder="Ceritakan singkat tentang menu ini"></textarea></div>
+        <label class="check"><input type="checkbox" id="pmAvail" checked> Tersedia (hilangkan centang jika stok habis)</label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close>Batal</button>
+          <button type="submit" class="btn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

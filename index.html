@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4A2C17">
+  <meta name="description" content="ECONOCODE - platform menu digital untuk kantin sekolah.">
+  <title>ECONOCODE – Menu Digital Kantin Sekolah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="visitor">
+
+  <!-- ===== Header ===== -->
+  <header class="topbar">
+    <div class="container">
+      <a href="#beranda" class="brand" aria-label="ECONOCODE beranda">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E8731A"/><path d="M15 31c0-9 6-15 18-16 0 11-6 17-15 17-1 0-2 0-3-1z" fill="#FFF6E5"/><path d="M14 35c4-6 8-10 14-14" stroke="#4A2C17" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+        <div class="brand-name">ECONO<span>CODE</span><small>Menu digital kantin sekolah</small></div>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#beranda" data-nav="beranda">Beranda</a>
+        <a href="#menu" data-nav="menu">Menu</a>
+        <a href="#keranjang" data-nav="keranjang">Keranjang <span class="badge" data-cart-badge></span></a>
+        <a href="#penjual" data-nav="penjual">Penjual</a>
+        <a href="#tentang" data-nav="tentang">Tentang Kami</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== BERANDA ===== -->
+    <section id="page-beranda" class="page" data-page="beranda">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-hello" id="greetSmall">Selamat datang</div>
+          <h1 id="greetTitle">Selamat datang di <em>ECONOCODE</em></h1>
+          <p>Lihat menu kantin hari ini, pilih favoritmu, dan pesan tanpa antre panjang.</p>
+          <a href="#menu" class="btn">Lihat Menu →</a>
+        </div>
+        <div class="hero-collage" id="heroCollage" aria-hidden="true"></div>
+      </div>
+
+      <form class="search-box" id="homeSearch" style="margin-top:18px" role="search">
+        <svg class="s-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="homeSearchInput" placeholder="Cari menu favoritmu..." aria-label="Cari menu" autocomplete="off">
+        <button class="btn" type="submit">Cari</button>
+      </form>
+
+      <div class="section-head"><h2>Kategori</h2></div>
+      <div class="cat-grid" id="homeCats"></div>
+
+      <div class="section-head"><h2>Menu Terbaru</h2><a href="#menu" class="link-more">Lihat semua</a></div>
+      <div class="grid" id="homeFeatured"></div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section id="page-menu" class="page" data-page="menu">
+      <h1 class="page-title">Daftar Menu</h1>
+      <p class="page-sub">Pilih makanan, minuman, dan camilan favoritmu.</p>
+      <form class="search-box" id="menuSearch" role="search">
+        <svg class="s-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="menuSearchInput" placeholder="Cari nama atau deskripsi menu..." aria-label="Cari menu" autocomplete="off">
+        <button class="btn" type="submit">Cari</button>
+      </form>
+      <div class="chips" id="menuChips" role="tablist" aria-label="Filter kategori"></div>
+      <div class="page-sub" id="menuCount" style="margin:8px 0 0"></div>
+      <div class="grid" id="menuGrid"></div>
+    </section>
+
+    <!-- ===== KERANJANG ===== -->
+    <section id="page-keranjang" class="page" data-page="keranjang">
+      <h1 class="page-title">Keranjang &amp; Pemesanan</h1>
+      <p class="page-sub">Periksa pesananmu, isi nama, lalu konfirmasi.</p>
+      <div id="cartEmpty" class="empty" hidden>
+        <span class="big">🛒</span>
+        <p>Keranjangmu masih kosong.</p>
+        <a href="#menu" class="btn">Pilih Menu</a>
+      </div>
+      <div class="cart-layout" id="cartLayout">
+        <div class="panel">
+          <h2>Pesananmu</h2>
+          <div id="cartLines"></div>
+        </div>
+        <div class="panel">
+          <h2>Ringkasan &amp; Pemesan</h2>
+          <form id="orderForm" novalidate>
+            <div class="field">
+              <label for="orderName">Nama pemesan *</label>
+              <input type="text" id="orderName" placeholder="Contoh: Budi (Kelas 8B)" maxlength="60" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="orderNote">Catatan (opsional)</label>
+              <textarea id="orderNote" placeholder="Contoh: tidak pedas, es dipisah" maxlength="200"></textarea>
+            </div>
+            <div id="cartSummary"></div>
+            <button type="submit" class="btn btn-block" style="margin-top:14px">Konfirmasi Pesanan</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Riwayat Pesananku</h2></div>
+      <div class="panel" id="orderHistory"></div>
+    </section>
+
+    <!-- ===== PENJUAL ===== -->
+    <section id="page-penjual" class="page" data-page="penjual">
+      <h1 class="page-title">Penjual</h1>
+      <p class="page-sub">Kenali penjual di kantin kita.</p>
+      <div class="panel seller-card" id="sellerCard"></div>
+    </section>
+
+    <!-- ===== TENTANG KAMI ===== -->
+    <section id="page-tentang" class="page" data-page="tentang">
+      <h1 class="page-title">Tentang Kami</h1>
+      <p class="page-sub">ECONOCODE – eco + code: kantin hemat kertas, praktis, dan modern.</p>
+      <div class="panel">
+        <p>ECONOCODE adalah platform menu digital untuk kantin sekolah. Kami membantu siswa dan guru melihat menu, memilih makanan, dan memesan dengan cepat, sekaligus mengurangi penggunaan kertas dan antrean di jam istirahat.</p>
+      </div>
+      <div class="section-head"><h2>Cara Memesan</h2></div>
+      <div class="about-grid">
+        <div class="about-item"><div class="n">1</div><div><b>Pilih menu</b><p>Buka halaman Menu, cari atau saring berdasarkan kategori.</p></div></div>
+        <div class="about-item"><div class="n">2</div><div><b>Tambah ke keranjang</b><p>Tekan tombol + Keranjang, atur jumlah pesanan.</p></div></div>
+        <div class="about-item"><div class="n">3</div><div><b>Isi nama pemesan</b><p>Buka Keranjang, isi nama dan catatan bila perlu.</p></div></div>
+        <div class="about-item"><div class="n">4</div><div><b>Konfirmasi</b><p>Tekan Konfirmasi Pesanan dan tunjukkan kode pesanan ke penjual.</p></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    © <span id="year"></span> ECONOCODE · Menu digital kantin sekolah · <a href="admin.html">Admin</a>
+  </footer>
+
+  <!-- ===== Navigasi bawah (HP) ===== -->
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <a href="#beranda" data-nav="beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Beranda</a>
+    <a href="#menu" data-nav="menu"><svg viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2v8"/><path d="M10 3v8"/><path d="M6 7h4"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg>Menu</a>
+    <a href="#keranjang" data-nav="keranjang"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg>Keranjang<span class="badge" data-cart-badge></span></a>
+    <a href="#penjual" data-nav="penjual"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>Penjual</a>
+    <a href="#tentang" data-nav="tentang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6"/></svg>Tentang</a>
+  </nav>
+
+  <!-- Modal & toast -->
+  <div class="modal" id="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
